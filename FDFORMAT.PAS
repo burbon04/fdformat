@@ -4,24 +4,25 @@ PROGRAM FDFORMAT;
 
 USES dos,auxdos,baseconv,desqview;
 
-  {Copyright (c) 1988-91, Christoph H. Hochst„tter}
+  {Copyright (c) 1988-91, Christoph H. Hochstâ€žtter}
   {Donated to the Public-Domain for non-commercial usage}
   {Compiled in Turbo-Pascal 6.0}
+  {bugfix 5.25 DD drive on HD controller / use 250kbit/s instead of 300kbit/s // burbon04@gmx.de }
 
   {$IFDEF L49}
 
 CONST text01 = 'Fehler ';
 CONST text02 = '(A)bbrechen (W)iederholen (I)gnorieren ? ';
 CONST t3     = 'W';
-CONST text04 = 'Kein gltiges Laufwerk.';
+CONST text04 = 'Kein gÂltiges Laufwerk.';
 CONST text05 = 'SUBST/ASSIGN/Netzwerk-Laufwerk.';
 CONST text06 = 'Kein Floppy-Laufwerk.';
-CONST text07 = 'V”llig unbekannte Laufwerksart';
+CONST text07 = 'Vâ€llig unbekannte Laufwerksart';
 CONST text08 = 'Ich formatiere Laufwerk ';
 CONST text09 = ' Seite(n), ';
 CONST text10 = ' Spuren, ';
 CONST text11 = ' Sektoren/Spur, ';
-CONST text12 = ' Basisverzeichniseintr„ge, ';
+CONST text12 = ' Basisverzeichniseintrâ€žge, ';
 CONST text13 = ' Sektor(en)/Cluster, Sektoren-Versatz: ';
 CONST text14 = 'Kopf: ';
 CONST text15 = ', Zylinder: ';
@@ -32,7 +33,7 @@ CONST text20 = ' als schlecht markiert';
 CONST text21 = 'Format-Identifizierung:          ';
 CONST text22 = 'Gesamtsektoren auf der Diskette: ';
 CONST text23 = 'Sektoren pro Spur:               ';
-CONST text24 = 'Schreib-/Lesek”pfe:              ';
+CONST text24 = 'Schreib-/Lesekâ€pfe:              ';
 CONST text25 = 'Bytes pro Sektor:                ';
 CONST text26 = 'Versteckte Sektoren:             ';
 CONST text27 = 'Boot-Sektoren:                   ';
@@ -46,7 +47,7 @@ CONST text36 = 'BIOS Umschaltung 40/80 Spuren: ';
 CONST text37 = 'nach XT-Standard';
 CONST text38 = 'nach EPSON QX-16 Standard';
 CONST text39 = 'nach AT-Standard';
-CONST text40 = 'wird nicht untersttzt';
+CONST text40 = 'wird nicht unterstÂtzt';
 CONST text41 = 'Syntax Error beim Aufruf.';
 CONST text42 = 'Format ist: FDFORMAT drive: [Optionen]';
 CONST text43 = '  Beispiel: FDFORMAT a: t41 h2 s10 C1 D112';
@@ -56,32 +57,32 @@ CONST text46 = 'Tnn       Anzahl der Spuren je Seite             40/80 je nach L
 CONST text47 = 'Hnn       Anzahl der Seiten                      2';
 CONST text48 = 'Nnn       Anzahl der Sektoren je Spur            9/15/18 je nach Laufwerk';
 CONST text49 = 'Cn        Anzahl der Sektoren je Cluster         1 bei HD, 2 bei DD';
-CONST text50 = 'Dnnn      Anzahl der Basisverzeichniseintr„ge    224 bei HD, 112 bei DD';
+CONST text50 = 'Dnnn      Anzahl der Basisverzeichniseintrâ€žge    224 bei HD, 112 bei DD';
 CONST text51 = 'Inn       Interleave-Faktor                      1';
 CONST text52 = 'Fnnn      Format festlegen';
 CONST text53 = 'R         Formatierung nicht verifizieren';
 CONST text69 = 'Bnnn      Diskettentypbyte festlegen             je nach Format';
-CONST text70 = 'Gnnn      GAP-L„nge festlegen                    je nach Format';
-CONST text71 = 'Lesen Sie die FDFORMAT.DOC Datei fr weitere Optionen';
-CONST text54 = 'Dieses Programm ben”tigt mindestens DOS 3.20.';
+CONST text70 = 'Gnnn      GAP-Lâ€žnge festlegen                    je nach Format';
+CONST text71 = 'Lesen Sie die FDFORMAT.DOC Datei fÂr weitere Optionen';
+CONST text54 = 'Dieses Programm benâ€tigt mindestens DOS 3.20.';
 {$IFOPT G+}
-CONST text55 = 'FDFORMAT/286 - Formatieren von Disketten mit erh”hter Kapazit„t';
+CONST text55 = 'FDFORMAT/286 - Formatieren von Disketten mit erhâ€hter Kapazitâ€žt';
 {$ELSE}
-CONST text55 = 'FDFORMAT/88 - Formatieren von Disketten mit erh”hter Kapazit„t';
+CONST text55 = 'FDFORMAT/88 - Formatieren von Disketten mit erhâ€hter Kapazitâ€žt';
 {$ENDIF}
-CONST text56 = 'Copyright (c) 1988-1991, Christoph H. Hochst„tter, Ver 1.8';
-CONST text57 = 'Sie k”nnen nur 1 oder 2 Seiten nehmen.';
+CONST text56 = 'Copyright (c) 1988-1991, Christoph H. Hochstâ€žtter, Ver 1.8';
+CONST text57 = 'Sie kâ€nnen nur 1 oder 2 Seiten nehmen.';
 CONST text58 = 'Sie sollten schon mindestens eine Spur formatieren.';
-CONST text59 = 'Interleave muá von 1-';
+CONST text59 = 'Interleave muÃ¡ von 1-';
 CONST text60 = ' sein.';
 CONST text61 = 'WARNUNG! DOS verwaltet bei Disketten nur 1 oder 2 Sektoren/Cluster';
-CONST text62 = 'WARNUNG! Zu viele Spuren. Das kann Ihr Laufwerk besch„digen';
-CONST text63 = 'WARNUNG! DOS verwaltet bei Disketten maximal 240 Basisverzeichniseintr„ge';
+CONST text62 = 'WARNUNG! Zu viele Spuren. Das kann Ihr Laufwerk beschâ€ždigen';
+CONST text63 = 'WARNUNG! DOS verwaltet bei Disketten maximal 240 Basisverzeichniseintrâ€žge';
 CONST text64 = 'Neue Diskette in Laufwerk ';
 CONST text65 = ': einlegen';
-CONST text66 = 'Anschlieáend ENTER drcken (ESC=Abbruch)';
-CONST text67 = 'šbertragungsrate: ';
-CONST text68 = ', GAP-L„nge: ';
+CONST text66 = 'AnschlieÃ¡end ENTER drÂcken (ESC=Abbruch)';
+CONST text67 = 'Å¡bertragungsrate: ';
+CONST text68 = ', GAP-Lâ€žnge: ';
 CONST text72 = 'EIN';
 CONST text73 = 'AUS';
 CONST text74 = 'Bitte Diskettennamen eingeben (max. 11 Zeichen): ';
@@ -90,16 +91,16 @@ CONST text76 = 'Syntax-Fehler in der Datei FDFORMAT.CFG.';
 CONST text77 = 'Lesefehler in der Datei FDFORMAT.CFG.';
 CONST text78 = ', Sektoren: ';
 CONST text80 = 'Fehler beim Aufbau eines neuen Disk-Parameter-Blocks. DOS-Fehler: ';
-CONST text81 = 'Altes Format kann nicht gelesen werden. Formatieren ohne l”schen nicht m”glich.';
+CONST text81 = 'Altes Format kann nicht gelesen werden. Formatieren ohne lâ€schen nicht mâ€glich.';
 CONST text31 = ' formatierte Bytes gesamt';
 CONST text32 = ' Bytes im Boot-Sektor';
 CONST text33 = ' Bytes im Basis-Verzeichnis';
 CONST text82 = ' Bytes in der FAT';
 CONST text83 = ' Bytes in schlechten Sektoren';
 CONST text84 = ' Bytes frei fuer Dateien';
-CONST text85 = ' Bytes tats„chlich frei';
-CONST text86 = 'Setze Laufwerksparameter ber Spur/Sektor-Kombination...';
-CONST text87 = 'Setze Laufwerksparameter ber Diskettentyp...';
+CONST text85 = ' Bytes tatsâ€žchlich frei';
+CONST text86 = 'Setze Laufwerksparameter Âber Spur/Sektor-Kombination...';
+CONST text87 = 'Setze Laufwerksparameter Âber Diskettentyp...';
 CONST text88 = 'erfolgreich';
 CONST text89 = 'Fehler';
 CONST text90 = 'WARNUNG! BIOS-Media-Byte konnte nicht korrekt gesetzt werden.';
@@ -109,13 +110,13 @@ CONST text93 = 'Laufwerksparameter durch direktes Schreiben des BIOS-Media-Bytes
 CONST text94 = 'Programmabbruch durch den Benutzer.';
 CONST error01 = 'Falsches Disketten-Steuer-Kommando';
 CONST error02 = 'Formatierung nicht gefunden';
-CONST error03 = 'Diskette ist schreibgeschtzt';
+CONST error03 = 'Diskette ist schreibgeschÂtzt';
 CONST error04 = 'Sektor nicht gefunden';
 CONST error06 = 'Unerlaubter Diskettenwechsel';
-CONST error08 = 'DMA-Baustein bergelaufen';
+CONST error08 = 'DMA-Baustein Âbergelaufen';
 CONST error09 = 'Mehr als 64 kByte im DMA Baustein';
-CONST error0c = 'Format nicht kompatibel mit Datenbertragungsrate';
-CONST error10 = 'Zyklische Redundanzprfung fehlerhaft';
+CONST error0c = 'Format nicht kompatibel mit DatenÂbertragungsrate';
+CONST error10 = 'Zyklische RedundanzprÂfung fehlerhaft';
 CONST error20 = 'Diskettenadapter fehlerhaft';
 CONST error40 = 'Laufwerkskopf konnte nicht positioniert werden';
 CONST error80 = 'Keine Diskette im Laufwerk oder falsch eingelegt';
@@ -179,11 +180,11 @@ const text70 = 'Gnnn     Use specified GAP-Length                depends on form
 const text71 = 'See the FDFORMAT.DOC file for other options';
 const text54 = 'This program requires DOS 3.2 or higher.';
 {$IFOPT G-}
-const text55 = 'FDFORMAT/88 - Disk Formatter for High Capacity Disks - Ver 1.8';
+const text55 = 'FDFORMAT/88 - Disk Formatter for High Capacity Disks - Ver 1.8a';
 {$ELSE}
-const text55 = 'FDFORMAT/286 - Disk Formatter for High Capacity Disks - Ver 1.8';
+const text55 = 'FDFORMAT/286 - Disk Formatter for High Capacity Disks - Ver 1.8a';
 {$ENDIF}
-const text56 = 'Copyright (c) 1988-1991, Christoph H. Hochst„tter, Germany';
+const text56 = 'Copyright (c) 1988-1991, Christoph H. Hochstâ€žtter, Germany';
 const text57 = 'Heads must be 1 or 2.';
 const text58 = 'At least one track should be formatted.';
 const text59 = 'Interleave must be from 1 to ';
@@ -258,13 +259,13 @@ TYPE tabletyp = ARRAY[1..25] OF RECORD
                                  END;
 
   bpbtyp  =  RECORD
-               jmp: ARRAY[1..3] OF Byte;                           {Die ersten drei Bytes fr JUMP}
+               jmp: ARRAY[1..3] OF Byte;                           {Die ersten drei Bytes fÂr JUMP}
                oem: ARRAY[1..8] OF Char;                                              {OEM-Eintrag}
                bps: Word;                                                        {Bytes pro Sektor}
                spc: Byte;                                                    {Sektoren pro Cluster}
                res: Word;                                                           {BOOT-Sektoren}
                fat: Byte;                                                        {Anzahl der FAT's}
-               rde: Word;                                                {Basisverzeichniseintr„ge}
+               rde: Word;                                                {Basisverzeichniseintrâ€žge}
                sec: Word;                                             {Gesamtsektoren der Diskette}
                mds: Byte;                                                        {Media-Deskriptor}
                spf: Word;                                                        {Sektoren pro FAT}
@@ -277,7 +278,7 @@ TYPE tabletyp = ARRAY[1..25] OF RECORD
                vsn: LongInt;                                                 {Volume Serial-Number}
                vlb: ARRAY[1..11] OF Char;                                            {Volume Label}
                fsi: ARRAY[1..8] OF Char;                                           {File System Id}
-               boot_code: boottyp;                                           {Puffer fr BOOT-Code}
+               boot_code: boottyp;                                           {Puffer fÂr BOOT-Code}
              END;
 
   bdib = RECORD
@@ -300,35 +301,35 @@ VAR regs:     registers;                                                       {
   table:      tabletyp;                                                     {Formatierungs-Tabelle}
   table2:     ARRAY[1..25] OF Byte;                                            {Interleave-Tabelle}
   x:          Word;                                                                 {Hilfsvariable}
-  buffer:     ARRAY[0..18435] OF Byte;                            {Puffer fr eingelesene Sektoren}
+  buffer:     ARRAY[0..18435] OF Byte;                            {Puffer fÂr eingelesene Sektoren}
   old1E:      Pointer;                                        {Alter Zeiger auf die Parameterliste}
   new1E:      ^paratyp;                                       {Neuer Zeiger auf die Parameterliste}
   old13:      Pointer;                                              {Alter Zeiger auf Interrupt 13}
   chx:        Char;                                                                 {Hilfsvariable}
-  lw:         Byte;                                                         {Ausgew„hltes Laufwerk}
+  lw:         Byte;                                                         {Ausgewâ€žhltes Laufwerk}
   hds,sec:    Word;                                                   {Anzahl der Seiten, Sektoren}
   trk:        Word;                                                             {Anzahl der Spuren}
   hd,lwhd:    Boolean;                                                         {High-Density Flags}
   lwtrk:      Byte;                                                 {maximale Spuren des Laufwerks}
   lwsec:      Byte;                                               {maximale Sektoren des Laufwerks}
   para:       ARRAY[1..50] OF String[20];                         {Parameter von der Kommandozeile}
-  rde:        Byte;                                                      {Basisverzeichniseintr„ge}
+  rde:        Byte;                                                      {Basisverzeichniseintrâ€žge}
   spc:        Byte;                                                          {Sektoren pro Cluster}
   i:          Byte;                                                                {Hilfsvariablen}
   j,n:        Integer;                                                              {Hilfsvariable}
-  again:      Boolean;                                         {Flag, ob INT 13 nochmal kommen muá}
+  again:      Boolean;                                         {Flag, ob INT 13 nochmal kommen muÃ¡}
   bttCount:   Word;                                                  {Anzahl der schlechten Spuren}
   btt:        btttyp;                                               {Tabelle der schlechten Spuren}
   Offset:     Word;                                                      {Relative Position im FAT}
-  Mask:       Word;                                                  {Maske fr schlechten Cluster}
-  bytes:      LongInt;                                                      {Bytes Gesamtkapazit„t}
-  bytesub:    LongInt;                      {Bytes, die von der Gesamtkapazit„t subtrahiert werden}
+  Mask:       Word;                                                  {Maske fÂr schlechten Cluster}
+  bytes:      LongInt;                                                      {Bytes Gesamtkapazitâ€žt}
+  bytesub:    LongInt;                      {Bytes, die von der Gesamtkapazitâ€žt subtrahiert werden}
   at80:       Boolean;                                         {TRUE, wenn 80/40 Spur nach AT-BIOS}
-  DiskId:     Byte;                                     {Disketten-Format-Beschreibung fr AT-BIOS}
+  DiskId:     Byte;                                     {Disketten-Format-Beschreibung fÂr AT-BIOS}
   il:         Byte;                                                             {Interleave-Faktor}
-  gpl:        Byte;                                                                     {GAP-L„nge}
-  shiftt:     Byte;                                                    {Sektor-Shifting fr Spuren}
-  shifth:     Byte;                                                     {Sektor-Shifting fr K”pfe}
+  gpl:        Byte;                                                                     {GAP-Lâ€žnge}
+  shiftt:     Byte;                                                    {Sektor-Shifting fÂr Spuren}
+  shifth:     Byte;                                                     {Sektor-Shifting fÂr Kâ€pfe}
   ModelByte:  Byte ABSOLUTE $F000:$FFFE;                                                {XT/AT/386}
   ForceType:  Byte;                                                            {Gezwungener Diskid}
   ForceMedia: Byte;                                                  {Erzwungener Media-Deskriptor}
@@ -340,16 +341,16 @@ VAR regs:     registers;                                                       {
   dlabel:     String[15];                                                         {Disketten-Label}
   setlabel:   Boolean;                                                               {Label setzen}
   batch:      Boolean;                                                      {Ohne Tastatur-Abfrage}
-  cfgat80:    Boolean;                                    {TRUE, wenn Laufwerk fr AT konfiguriert}
-  cfgpc80:    Boolean;                                    {TRUE, wenn Laufwerk fr XT konfiguriert}
+  cfgat80:    Boolean;                                    {TRUE, wenn Laufwerk fÂr AT konfiguriert}
+  cfgpc80:    Boolean;                                    {TRUE, wenn Laufwerk fÂr XT konfiguriert}
   cfgdrive:   Byte;                                                {Laufwerksart aus Konfiguration}
   bios:       Boolean;                                                {TRUE, wenn nur BIOS-Aufrufe}
-  pc80:       Byte;                                               {Maske, fr 80 Spur nach XT-BIOS}
-  pc40:       Byte;                                               {Maske, fr 80 Spur nach XT-BIOS}
-  v720:       Byte;                                                       {Media-Typ fr 720 kByte}
-  v360:       Byte;                                                       {Media-Typ fr 360 kByte}
-  v12:        Byte;                                                       {Media-Typ fr 1.2 MByte}
-  v144:       Byte;                                                      {Media-Typ fr 1.44 MByte}
+  pc80:       Byte;                                               {Maske, fÂr 80 Spur nach XT-BIOS}
+  pc40:       Byte;                                               {Maske, fÂr 80 Spur nach XT-BIOS}
+  v720:       Byte;                                                       {Media-Typ fÂr 720 kByte}
+  v360:       Byte;                                                       {Media-Typ fÂr 360 kByte}
+  v12:        Byte;                                                       {Media-Typ fÂr 1.2 MByte}
+  v144:       Byte;                                                      {Media-Typ fÂr 1.44 MByte}
   lwphys:     Byte;                                                       {Physikalisches Laufwerk}
   NormExit:   Pointer;                                                     {Normale Exit-Procedure}
 
@@ -857,7 +858,7 @@ CONST para17: paratyp =($df,$02,$25,$02,17,$02,$ff,$23,$f6,$0f,$08);
           dl:=lw;
           IF at80 AND NOT(fwe) THEN BEGIN
             CASE dosdrive OF
-              0: ATSetDrive(lw,39,9,v360,$53,1);
+              0: ATSetDrive(lw,39,9,v360,$93,1); {250kbit/s on 5.25 DD}
               1: IF (trk>43) AND (sec>11) THEN
                    ATSetDrive(lw,79,15,v12,$14,3)
                  ELSE IF (trk>43) AND (sec<12) THEN
